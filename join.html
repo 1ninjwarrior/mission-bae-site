@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join my crew · Mission Bae</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<h1>You’ve been invited</h1>
+<p>Your partner wants to link up on Mission Bae.</p>
+<p><a id="open" class="button" href="#">Open in Mission Bae</a></p>
+<p>Your code: <strong id="code"></strong></p>
+<p>Don’t have the app yet? Install it, then enter the code on the “Link up” screen.</p>
+</main>
+<script>
+var c=(new URLSearchParams(location.search).get('c')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+document.getElementById('code').textContent=c||'(missing)';
+var u='missionbae://join/'+c;document.getElementById('open').href=u;
+if(c)setTimeout(function(){location.href=u},300);
+</script></body></html>
