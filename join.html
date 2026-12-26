@@ -35,6 +35,7 @@ document.write('<meta name="apple-itunes-app" content="app-id=6847885735' + (cod
 <main>
 <noscript><p class="note">Get Mission Bae on the App Store, then type the 6-character crew code from your partner’s message.</p></noscript>
 <p class="note" id="nocode" hidden>This link is missing its crew code. Get the app, then ask your partner to share the invite again from their Crew tab.</p>
+<p class="note" id="computer" hidden>Mission Bae is an iPhone game. Open this link on your iPhone.</p>
 <p class="note" id="android" hidden>Mission Bae is only on iPhone right now. If you have an iPhone too, open this link there.</p>
 <ol class="steps" id="steps">
 <li id="s1" style="--c:var(--pink)"><span class="n" aria-hidden="true">1</span>
@@ -43,7 +44,7 @@ document.write('<meta name="apple-itunes-app" content="app-id=6847885735' + (cod
 <li id="s2" style="--c:var(--teal)"><span class="n" aria-hidden="true">2</span>
 <h2 id="t2">Come back and link up</h2><p>This puts you on your partner’s crew. Already have the app? Just tap Link up.</p>
 <a class="btn ghost" id="open" href="#">Link up</a>
-<p class="hint" id="hint" role="status" hidden>Did nothing open? Finish installing the app first, then tap Link up again.</p></li>
+<p class="hint" id="hint" role="status" hidden>Did nothing open? Finish installing the app first, then tap Link up again. Or open Mission Bae, tap I have a code and type the code below.</p></li>
 </ol>
 <p class="code" id="codebox"><span id="codetext">Or type this crew code in the app</span> <strong id="code"></strong></p>
 </main>
@@ -59,13 +60,15 @@ document.write('<meta name="apple-itunes-app" content="app-id=6847885735' + (cod
     $('t2').textContent = 'Got the app? Link up';
   };
 
-  if (/Android/i.test(navigator.userAgent)) { $('android').hidden = false; $('steps').hidden = true; $('codetext').textContent = 'Your crew code'; }
+  // no touch screen: a computer. Linking up there would take the partner's place away from their own iPhone.
+  var elsewhere = /Android/i.test(navigator.userAgent) ? 'android' : navigator.maxTouchPoints ? '' : 'computer';
+  if (elsewhere) { $(elsewhere).hidden = false; $('steps').hidden = true; $('codetext').textContent = 'Your crew code'; }
   if (code) {
     $('code').textContent = code;
     $('open').href = joinUrl;
   } else {
     $('codebox').hidden = true;
-    $('nocode').hidden = false;
+    $('nocode').hidden = !!elsewhere;
     $('s2').hidden = true;
     $('s1').classList.add('solo');
   }
