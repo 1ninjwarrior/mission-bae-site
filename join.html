@@ -1,18 +1,83 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="apple-itunes-app" content="app-id=6847885735">
-<title>Join my crew · Mission Bae</title><link rel="stylesheet" href="style.css"></head>
-<body><main>
-<h1>You’ve been invited</h1>
-<p>Your partner wants to link up on Mission Bae.</p>
-<p><a id="open" class="button" href="#">Open in Mission Bae</a></p>
-<p>Your code: <strong id="code"></strong></p>
-<p>Don’t have the app yet? Install it, then enter the code on the “Link up” screen.</p>
-<p><a class="button" href="https://apps.apple.com/app/id6847885735">Get Mission Bae on the App Store</a></p>
-</main>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Join my crew · Mission Bae</title>
+<meta name="description" content="Your partner wants you on their crew in Mission Bae, the free iPhone game for couples.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0614">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mission Bae">
+<meta property="og:title" content="Join my crew on Mission Bae">
+<meta property="og:description" content="Tap to link up. It’s free on iPhone.">
+<meta property="og:image" content="https://1ninjwarrior.github.io/mission-bae-site/img/invite.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon-180.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="style.css">
 <script>
-var c=(new URLSearchParams(location.search).get('c')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
-document.getElementById('code').textContent=c||'(missing)';
-var u='missionbae://join/'+c;document.getElementById('open').href=u;
-if(c)setTimeout(function(){location.href=u},300);
-</script></body></html>
+// The crew code from the link. It also goes into Safari's own app banner, so "Open" there joins the right crew.
+var code = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+if (code.length < 6) code = '';
+var joinUrl = 'missionbae://join/' + code;
+document.write('<meta name="apple-itunes-app" content="app-id=6847885735' + (code ? ', app-argument=' + joinUrl : '') + '">');
+</script>
+</head>
+<body>
+<header class="city"><div>
+<p class="neon on">Mission Bae</p>
+<h1>Bae has a mission <span>for you</span></h1>
+<p class="lede">Your partner wants you on their crew. They send you jobs with a deadline and a reward: tacos, flowers, date night. You can send some right back.</p>
+</div></header>
+<main>
+<noscript><p class="note">Get Mission Bae on the App Store, then type the 6-character crew code from your partner’s message.</p></noscript>
+<p class="note" id="nocode" hidden>This link is missing its crew code. Get the app, then ask your partner to share the invite again from their Crew tab.</p>
+<p class="note" id="android" hidden>Mission Bae is only on iPhone right now. If you have an iPhone too, open this link there.</p>
+<ol class="steps" id="steps">
+<li id="s1" style="--c:var(--pink)"><span class="n" aria-hidden="true">1</span>
+<h2>Get the app</h2><p>It’s free on the App Store.</p>
+<a class="btn" id="get" href="https://apps.apple.com/app/id6847885735">Get Mission Bae</a></li>
+<li id="s2" style="--c:var(--teal)"><span class="n" aria-hidden="true">2</span>
+<h2 id="t2">Come back and link up</h2><p>This puts you on your partner’s crew. Already have the app? Just tap Link up.</p>
+<a class="btn ghost" id="open" href="#">Link up</a>
+<p class="hint" id="hint" role="status" hidden>Did nothing open? Finish installing the app first, then tap Link up again.</p></li>
+</ol>
+<p class="code" id="codebox"><span id="codetext">Or type this crew code in the app</span> <strong id="code"></strong></p>
+</main>
+<footer><nav><a href="index.html">About the game</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
+<p>Map © OpenStreetMap contributors</p></footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var remember = function (k, v) { try { if (v) localStorage.setItem(k, v); return localStorage.getItem(k); } catch (e) { return null; } };
+  // Once they have been to the App Store, "Link up" becomes the main button.
+  var got = function () {
+    document.body.classList.add('got');
+    $('t2').textContent = 'Got the app? Link up';
+  };
+
+  if (/Android/i.test(navigator.userAgent)) { $('android').hidden = false; $('steps').hidden = true; $('codetext').textContent = 'Your crew code'; }
+  if (code) {
+    $('code').textContent = code;
+    $('open').href = joinUrl;
+  } else {
+    $('codebox').hidden = true;
+    $('nocode').hidden = false;
+    $('s2').hidden = true;
+    $('s1').classList.add('solo');
+  }
+  if (code && remember('mb-got')) got();
+  $('get').addEventListener('click', function () { remember('mb-got', '1'); if (code) setTimeout(got, 600); });
+
+  // Never open missionbae:// by itself: without the app, Safari answers with an "address is invalid" error.
+  $('open').addEventListener('click', function () {
+    var t = setTimeout(function () { if (!document.hidden) $('hint').hidden = false; }, 2500);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) { clearTimeout(t); $('hint').hidden = true; } }, { once: true });
+  });
+})();
+</script>
+</body>
+</html>

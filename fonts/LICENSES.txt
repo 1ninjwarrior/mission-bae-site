@@ -1,0 +1,3 @@
+Bebas Neue: Copyright (c) 2010 Dharma Type. SIL Open Font License 1.1, https://openfontlicense.org
+Yellowtail: Apache License 2.0, http://www.apache.org/licenses/LICENSE-2.0
+Both are cut down to the letters this site uses.
