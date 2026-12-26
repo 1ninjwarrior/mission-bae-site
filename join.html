@@ -60,8 +60,10 @@ document.write('<meta name="apple-itunes-app" content="app-id=6847885735' + (cod
     $('t2').textContent = 'Got the app? Link up';
   };
 
-  // no touch screen: a computer. Linking up there would take the partner's place away from their own iPhone.
-  var elsewhere = /Android/i.test(navigator.userAgent) ? 'android' : navigator.maxTouchPoints ? '' : 'computer';
+  // A computer: not an iPhone or iPad by name, and no touch screen (iPads call themselves Macs). Linking up
+  // there would take the partner's place away from their own iPhone. When in doubt, show the buttons.
+  var ua = navigator.userAgent, phone = /iPhone|iPad|iPod/.test(ua) || navigator.maxTouchPoints !== 0;
+  var elsewhere = /Android/i.test(ua) ? 'android' : phone ? '' : 'computer';
   if (elsewhere) { $(elsewhere).hidden = false; $('steps').hidden = true; $('codetext').textContent = 'Your crew code'; }
   if (code) {
     $('code').textContent = code;
